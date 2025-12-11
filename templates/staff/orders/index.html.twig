@@ -1,0 +1,123 @@
+{% extends 'staff/base.html.twig' %}
+
+{% block title %}Orders - Staff Panel{% endblock %}
+
+{% block body %}
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Orders</h1>
+            <p class="mt-1 text-sm text-gray-500">Manage customer orders</p>
+        </div>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="rounded-md bg-green-50 p-4 mb-4">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="h-5 w-5 text-green-400 fas fa-check-circle"></i>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm font-medium text-green-800">{{ message }}</p>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+        <div class="px-4 py-5 sm:px-6">
+            <div class="flex flex-col">
+                <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+                    <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
+                        <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                            Order #
+                                        </th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                            Customer
+                                        </th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                            Date
+                                        </th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                            Status
+                                        </th>
+                                        <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                            Total
+                                        </th>
+                                        <th scope="col" class="relative px-6 py-3">
+                                            <span class="sr-only">Actions</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    {% if orders is defined and orders|length > 0 %}
+                                        {% for order in orders %}
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                                    #{{ order.id }}
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">
+                                                        {% if order.user %}
+                                                            {{ order.user.getFullName() }}
+                                                        {% else %}
+                                                            Guest
+                                                        {% endif %}
+                                                    </div>
+                                                    <div class="text-sm text-gray-500">
+                                                        {% if order.user %}
+                                                            {{ order.user.email }}
+                                                        {% else %}
+                                                            {{ order.email }}
+                                                        {% endif %}
+                                                    </div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                                    {{ order.createdAt|date('M d, Y') }}
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                                        {% if order.status == 'completed' %}
+                                                            bg-green-100 text-green-800
+                                                        {% elseif order.status == 'processing' %}
+                                                            bg-blue-100 text-blue-800
+                                                        {% elseif order.status == 'cancelled' %}
+                                                            bg-red-100 text-red-800
+                                                        {% else %}
+                                                            bg-gray-100 text-gray-800
+                                                        {% endif %}
+                                                    ">
+                                                        {{ order.status|capitalize }}
+                                                    </span>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500">
+                                                    ${{ "%.2f"|format(order.total / 100) }}
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                                    <a href="{{ path('app_staff_orders_show', {'id': order.id}) }}" class="text-indigo-600 hover:text-indigo-900">View</a>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                                                <div class="flex flex-col items-center justify-center">
+                                                    <i class="fas fa-inbox text-4xl text-gray-300 mb-2"></i>
+                                                    <p class="mt-2">No orders found</p>
+                                                    <p class="text-sm text-gray-400">New orders will appear here</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

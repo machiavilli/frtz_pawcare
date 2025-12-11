@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Staff Panel - FashionStore{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    {% block stylesheets %}{% endblock %}
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="bg-blue-700 text-white w-64 flex-shrink-0">
+            <div class="p-4">
+                <h1 class="text-2xl font-bold">FashionStore</h1>
+                <p class="text-blue-200 text-sm">Staff Panel</p>
+            </div>
+            <nav class="mt-6">
+                <div>
+                    <a href="{{ path('app_staff_dashboard') }}" class="flex items-center px-6 py-3 text-blue-100 hover:bg-blue-800 {% if app.request.get('_route') == 'app_staff_dashboard' %}bg-blue-800{% endif %}">
+                        <i class="fas fa-tachometer-alt w-6"></i>
+                        <span class="mx-3">Dashboard</span>
+                    </a>
+                    <a href="{{ path('app_staff_products') }}" class="flex items-center px-6 py-3 text-blue-100 hover:bg-blue-800 {% if 'app_staff_products' in app.request.get('_route') %}bg-blue-800{% endif %}">
+                        <i class="fas fa-tshirt w-6"></i>
+                        <span class="mx-3">Products</span>
+                    </a>
+                    <a href="{{ path('app_staff_categories') }}" class="flex items-center px-6 py-3 text-blue-100 hover:bg-blue-800 {% if 'app_staff_categories' in app.request.get('_route') %}bg-blue-800{% endif %}">
+                        <i class="fas fa-list w-6"></i>
+                        <span class="mx-3">Categories</span>
+                    </a>
+                    <a href="{{ path('app_staff_orders') }}" class="flex items-center px-6 py-3 text-blue-100 hover:bg-blue-800 {% if 'app_staff_orders' in app.request.get('_route') %}bg-blue-800{% endif %}">
+                        <i class="fas fa-shopping-bag w-6"></i>
+                        <span class="mx-3">Orders</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Navigation -->
+            <header class="bg-white shadow-sm">
+                <div class="flex items-center justify-between p-4">
+                    <div class="flex items-center">
+                        <button class="text-gray-600 focus:outline-none lg:hidden">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <div class="relative mx-4 lg:mx-0">
+                            <span class="text-gray-600">
+                                Welcome, {{ app.user.username }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="ml-4">
+                            <form action="{{ path('app_logout') }}" method="post" class="inline">
+                                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                                <button type="submit" class="text-gray-700 hover:text-gray-900 text-sm font-medium flex items-center">
+                                    <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6">
+                {% for message in app.flashes('success') %}
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+                
+                {% for message in app.flashes('error') %}
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+                
+                {% block body %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    {% block javascripts %}{% endblock %}
+</body>
+</html>

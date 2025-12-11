@@ -1,0 +1,30 @@
+controllers:
+    resource:
+        path: ../../src/Controller/
+        namespace: App\Controller\
+    type: attribute
+
+# Explicitly define the home route
+app_home:
+    path: /
+    controller: App\Controller\HomeController::index
+    methods: [GET]
+
+# Shop routes
+app_shop:
+    path: /shop
+    controller: App\Controller\ShopController::index
+    methods: [GET]
+
+app_shop_category:
+    path: /shop/{category}
+    controller: App\Controller\ShopController::category
+    methods: [GET]
+    requirements:
+        category: '[a-z0-9-]+'
+
+# About route
+app_about:
+    path: /about
+    controller: App\Controller\AboutController::index
+    methods: [GET]

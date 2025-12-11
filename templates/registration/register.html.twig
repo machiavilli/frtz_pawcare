@@ -1,0 +1,169 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create an Account - Your App{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 2rem 1rem;
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            padding: 2.5rem;
+        }
+        
+        .auth-title {
+            color: #2d3748;
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #4a5568;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #4f46e5;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 1rem;
+        }
+        
+        .btn:hover {
+            background: #4338ca;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #718096;
+        }
+        
+        .auth-link {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+        
+        .form-error {
+            color: #dc2626;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin: 1.5rem 0;
+        }
+        
+        .terms-checkbox input {
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+        }
+        
+        .terms-text {
+            font-size: 0.875rem;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="auth-container">
+        <div class="auth-card">
+            <h1 class="auth-title">Create an Account</h1>
+            
+            {{ form_start(registrationForm, {'attr': {'class': 'registration-form'}}) }}
+                <div class="form-group">
+                    {{ form_label(registrationForm.username, 'Username', {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(registrationForm.username, {
+                        'attr': {
+                            'class': 'form-input',
+                            'placeholder': 'Choose a username',
+                            'autocomplete': 'username'
+                        }
+                    }) }}
+                    {{ form_errors(registrationForm.username, {'attr': {'class': 'form-error'}}) }}
+                </div>
+
+                <div class="form-group">
+                    {{ form_label(registrationForm.plainPassword, 'Password', {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(registrationForm.plainPassword, {
+                        'attr': {
+                            'class': 'form-input',
+                            'placeholder': 'Create a password (minimum 6 characters)',
+                            'autocomplete': 'new-password'
+                        }
+                    }) }}
+                    {{ form_errors(registrationForm.plainPassword, {'attr': {'class': 'form-error'}}) }}
+                </div>
+
+                <div class="terms-checkbox">
+                    {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'form-checkbox'}}) }}
+                    <label for="{{ registrationForm.agreeTerms.vars.id }}" class="terms-text">
+                        I agree to the <a href="#" class="auth-link">Terms of Service</a> and <a href="#" class="auth-link">Privacy Policy</a>
+                    </label>
+                </div>
+                {{ form_errors(registrationForm.agreeTerms, {'attr': {'class': 'form-error'}}) }}
+
+                <button type="submit" class="btn">
+                    Create Account
+                </button>
+            {{ form_end(registrationForm) }}
+            
+            <div class="auth-footer">
+                Already have an account? 
+                <a href="{{ path('app_login') }}" class="auth-link">Sign in</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

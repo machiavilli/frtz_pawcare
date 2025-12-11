@@ -1,0 +1,116 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Manage Customers - Admin Dashboard{% endblock %}
+
+{% block body %}
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Customers</h1>
+            <p class="mt-1 text-sm text-gray-500">Manage your customers and their orders</p>
+        </div>
+        <a href="{{ path('app_admin_dashboard') }}" 
+           class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h3 class="text-lg leading-6 font-medium text-gray-900">Customer List</h3>
+                    <p class="mt-1 text-sm text-gray-500">All customers who have placed orders in your store</p>
+                </div>
+                <div class="text-sm text-gray-500">
+                    {{ customers|length }} total customers
+                </div>
+            </div>
+        </div>
+        
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customer</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Orders</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Member Since</th>
+                        <th scope="col" class="relative px-6 py-3">
+                            <span class="sr-only">Actions</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% if customers is not empty %}
+                        {% for customer in customers %}
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="flex-shrink-0 h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center">
+                                            <span class="text-gray-600">{{ customer.username|first|upper }}</span>
+                                        </div>
+                                        <div class="ml-4">
+                                            <div class="text-sm font-medium text-gray-900">{{ customer.username }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-gray-900">{{ customer.username }}</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-gray-900">{{ customer.orders|length }} orders</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    {{ customer.createdAt|date('M j, Y') }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <a href="#" class="text-indigo-600 hover:text-indigo-900">View Orders</a>
+                                </td>
+                            </tr>
+                            {% if customer.orders is not empty %}
+                                <tr class="bg-gray-50">
+                                    <td colspan="5" class="px-6 py-4">
+                                        <div class="pl-12">
+                                            <h4 class="text-sm font-medium text-gray-900 mb-2">Recent Orders</h4>
+                                            <div class="space-y-2">
+                                                {% for order in customer.orders|slice(0, 3) %}
+                                                    <div class="text-sm text-gray-600">
+                                                        <span class="font-medium">Order #{{ order.id }}</span> - 
+                                                        <span class="text-gray-500">{{ order.createdAt|date('M j, Y') }}</span> - 
+                                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                                                            {% if order.status == 'delivered' %}bg-green-100 text-green-800{% endif %}
+                                                            {% if order.status == 'shipped' %}bg-blue-100 text-blue-800{% endif %}
+                                                            {% if order.status == 'processing' %}bg-yellow-100 text-yellow-800{% endif %}
+                                                            {% if order.status == 'pending' %}bg-gray-100 text-gray-800{% endif %}">
+                                                            {{ order.status|capitalize }}
+                                                        </span>
+                                                    </div>
+                                                {% endfor %}
+                                                {% if customer.orders|length > 3 %}
+                                                    <div class="text-sm text-indigo-600">
+                                                        +{{ customer.orders|length - 3 }} more orders
+                                                    </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="px-6 py-8 text-center text-sm text-gray-500">
+                                <div class="flex flex-col items-center">
+                                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                    </svg>
+                                    <p class="mt-2">No customers found</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

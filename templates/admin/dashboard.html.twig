@@ -1,0 +1,359 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Admin Dashboard - FashionStore{% endblock %}
+
+{% block body %}
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
+        <div class="text-sm text-gray-500">
+            <span class="font-medium">Last updated:</span> {{ 'now'|date('F j, Y, g:i a') }}
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 gap-5 mt-6 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Total Sales -->
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-blue-500 rounded-md p-3">
+                        <i class="fas fa-dollar-sign text-white text-xl"></i>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Total Sales</dt>
+                            <dd>
+                                <div class="text-lg font-medium text-gray-900">₱{{ total_sales|number_format(2) }}</div>
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-50 px-5 py-3">
+                <div class="text-sm">
+                    <a href="{{ path('app_admin_orders_index') }}" class="font-medium text-blue-600 hover:text-blue-500">View all sales</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Orders -->
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-green-500 rounded-md p-3">
+                        <i class="fas fa-shopping-bag text-white text-xl"></i>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Total Orders</dt>
+                            <dd>
+                                <div class="text-lg font-medium text-gray-900">{{ total_orders|number_format(0) }}</div>
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-50 px-5 py-3">
+                <div class="text-sm">
+                    <a href="{{ path('app_admin_orders_index') }}" class="font-medium text-green-600 hover:text-green-500">View all orders</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Products -->
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-yellow-500 rounded-md p-3">
+                        <i class="fas fa-tshirt text-white text-xl"></i>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Total Products</dt>
+                            <dd>
+                                <div class="text-lg font-medium text-gray-900">{{ total_products|number_format(0) }}</div>
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-50 px-5 py-3">
+                <div class="text-sm">
+                    <a href="{{ path('app_admin_products_index') }}" class="font-medium text-yellow-600 hover:text-yellow-500">Manage products</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Customers -->
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-purple-500 rounded-md p-3">
+                        <i class="fas fa-users text-white text-xl"></i>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Total Customers</dt>
+                            <dd>
+                                <div class="text-lg font-medium text-gray-900">{{ total_customers|number_format(0) }}</div>
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-50 px-5 py-3">
+                <div class="text-sm">
+                    <a href="{{ path('app_admin_customers_index') }}" class="font-medium text-purple-600 hover:text-purple-500">View all customers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Orders & Top Products -->
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Recent Orders -->
+        <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+            <div class="px-4 py-5 sm:px-6 border-b border-gray-200 flex justify-between items-center">
+                <div>
+                    <h3 class="text-lg leading-6 font-medium text-gray-900">Recent Orders</h3>
+                    <p class="mt-1 text-sm text-gray-500">A list of the most recent orders placed by customers.</p>
+                </div>
+                <a href="{{ path('app_admin_orders_index') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">View All</a>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order #</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customer</th>
+                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        {% if recent_orders is defined and recent_orders|length > 0 %}
+                            {% for order in recent_orders %}
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                    #{{ order.id }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                                    {{ order.user ? order.user.getFullName() : 'Guest' }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 text-right">
+                                    ₱{{ order.total|number_format(2) }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                        {% if order.status == 'delivered' %}bg-green-100 text-green-800{% endif %}
+                                        {% if order.status == 'shipped' %}bg-blue-100 text-blue-800{% endif %}
+                                        {% if order.status == 'processing' %}bg-yellow-100 text-yellow-800{% endif %}
+                                        {% if order.status == 'cancelled' %}bg-red-100 text-red-800{% endif %}
+                                        {% if order.status == 'pending' %}bg-gray-100 text-gray-800{% endif %}">
+                                        {{ order.status|capitalize }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="px-6 py-8 text-center text-sm text-gray-500">
+                                    <div class="flex flex-col items-center justify-center">
+                                        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                        </svg>
+                                        <p class="mt-2">No recent orders</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Top Products -->
+        <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+            <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Top Selling Products</h3>
+                <p class="mt-1 text-sm text-gray-500">Your best performing products by sales volume.</p>
+            </div>
+            <div class="bg-white overflow-hidden">
+                <ul class="divide-y divide-gray-200">
+                    {% if top_products is defined and top_products|length > 0 %}
+                        {% for product in top_products %}
+                        <li class="px-6 py-4">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 h-16 w-16">
+                                    {% if product.image %}
+                                        <img class="h-16 w-16 object-cover rounded-md" src="{{ asset('uploads/products/' ~ product.image) }}" alt="{{ product.name }}">
+                                    {% else %}
+                                        <div class="h-16 w-16 bg-gray-200 rounded-md flex items-center justify-center">
+                                            <i class="fas fa-image text-gray-400"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="ml-4 flex-1">
+                                    <div class="text-sm font-medium text-gray-900">{{ product.name }}</div>
+                                    <div class="text-sm text-gray-500">
+                                        {% if product.category %}{{ product.category.name }}{% else %}No category{% endif %}
+                                    </div>
+                                    <div class="mt-1">
+                                        <span class="text-sm font-medium text-gray-900">₱{{ product.price|number_format(2) }}</span>
+                                        <span class="text-sm text-gray-500 ml-2">{{ product.stock }} in stock</span>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        {{ product.quantitySold ?? 0 }} sold
+                                    </span>
+                                </div>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    {% else %}
+                        <li class="px-6 py-8 text-center">
+                            <div class="flex flex-col items-center justify-center text-gray-500">
+                                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                </svg>
+                                <p class="mt-2">No top products to display</p>
+                            </div>
+                        </li>
+                    {% endif %}
+                </ul>
+                <div class="bg-gray-50 px-4 py-4 text-right border-t border-gray-200">
+                    <a href="{{ path('app_admin_products_index') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">View all products</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="mt-8 bg-white shadow overflow-hidden sm:rounded-lg">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Recent Activity</h3>
+            <p class="mt-1 text-sm text-gray-500">A log of recent activities in your store.</p>
+        </div>
+        <div class="bg-white overflow-hidden">
+            <ul class="divide-y divide-gray-200">
+                {% if recent_activities is defined and recent_activities|length > 0 %}
+                    {% for activity in recent_activities %}
+                    <li class="px-6 py-4">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="h-10 w-10 rounded-full {{ activity.color|default('bg-blue-100') }} flex items-center justify-center">
+                                    <i class="fas fa-{{ activity.icon|default('info-circle') }} {{ activity.color|default('text-blue-600') }}"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <div class="text-sm text-gray-900">{{ activity.message }}</div>
+                                <div class="text-sm text-gray-500">{{ activity.date|date('M j, Y g:i A') }}</div>
+                            </div>
+                        </div>
+                    </li>
+                    {% endfor %}
+                {% else %}
+                    <li class="px-6 py-8 text-center">
+                        <div class="flex flex-col items-center justify-center text-gray-500">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <p class="mt-2">No recent activity</p>
+                        </div>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="mt-8 w-full">
+        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Quick Stats</h3>
+        <div class="w-full grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <!-- Pending Orders -->
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="px-4 py-5 sm:p-6">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                            <i class="fas fa-shopping-cart text-white"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">
+                                    Pending Orders
+                                </dt>
+                                <dd class="flex items-baseline">
+                                    <div class="text-2xl font-semibold text-gray-900">
+                                        {{ quick_stats.pending_orders ?? 0 }}
+                                    </div>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-5 py-3">
+                    <div class="text-sm">
+                        <a href="{{ path('app_admin_orders_index', {'status': 'pending'}) }}" class="font-medium text-indigo-600 hover:text-indigo-500">View all pending</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Low Stock -->
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="px-4 py-5 sm:p-6">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-yellow-500 rounded-md p-3">
+                            <i class="fas fa-exclamation-triangle text-white"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">
+                                    Low Stock Items
+                                </dt>
+                                <dd class="flex items-baseline">
+                                    <div class="text-2xl font-semibold text-gray-900">
+                                        {{ quick_stats.low_stock_products ?? 0 }}
+                                    </div>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-5 py-3">
+                    <div class="text-sm">
+                        <a href="{{ path('app_admin_products_index') }}" class="font-medium text-indigo-600 hover:text-indigo-500">View all products</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Out of Stock -->
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="px-4 py-5 sm:p-6">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-red-500 rounded-md p-3">
+                            <i class="fas fa-times-circle text-white"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">
+                                    Out of Stock
+                                </dt>
+                                <dd class="flex items-baseline">
+                                    <div class="text-2xl font-semibold text-gray-900">
+                                        {{ quick_stats.out_of_stock_products ?? 0 }}
+                                    </div>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-5 py-3">
+                    <div class="text-sm">
+                        <a href="{{ path('app_admin_products_index') }}" class="font-medium text-indigo-600 hover:text-indigo-500">Manage inventory</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

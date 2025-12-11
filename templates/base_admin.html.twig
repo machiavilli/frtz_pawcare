@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Panel - FashionStore{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    {% block stylesheets %}{% endblock %}
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="bg-gray-800 text-white w-64 flex-shrink-0">
+            <div class="p-4">
+                <h1 class="text-2xl font-bold">FashionStore</h1>
+                <p class="text-gray-400 text-sm">Admin Panel</p>
+            </div>
+            <nav class="mt-6">
+                <div>
+                    <a href="{{ path('app_admin_dashboard') }}" class="flex items-center px-6 py-3 text-gray-300 hover:bg-gray-700">
+                        <i class="fas fa-tachometer-alt w-6"></i>
+                        <span class="mx-3">Dashboard</span>
+                    </a>
+                    <a href="{{ path('app_admin_products_index') }}" class="flex items-center px-6 py-3 text-gray-300 hover:bg-gray-700">
+                        <i class="fas fa-tshirt w-6"></i>
+                        <span class="mx-3">Products</span>
+                    </a>
+                    <a href="{{ path('app_admin_categories_index') }}" class="flex items-center px-6 py-3 text-gray-300 hover:bg-gray-700">
+                        <i class="fas fa-list w-6"></i>
+                        <span class="mx-3">Categories</span>
+                    </a>
+                    <a href="{{ path('app_admin_orders_index') }}" class="flex items-center px-6 py-3 text-gray-300 hover:bg-gray-700">
+                        <i class="fas fa-shopping-bag w-6"></i>
+                        <span class="mx-3">Orders</span>
+                    </a>
+                    <a href="{{ path('app_admin_customers') }}" class="flex items-center px-6 py-3 text-gray-300 hover:bg-gray-700">
+                        <i class="fas fa-users w-6"></i>
+                        <span class="mx-3">Customers</span>
+                    </a>
+                    <a href="{{ path('app_admin_activity_logs') }}" class="flex items-center px-6 py-3 text-gray-300 hover:bg-gray-700">
+                        <i class="fas fa-history w-6"></i>
+                        <span class="mx-3">Activity Logs</span>
+                    </a>
+                    <a href="{{ path('app_admin_users') }}" class="flex items-center px-6 py-3 text-gray-300 hover:bg-gray-700">
+                        <i class="fas fa-users w-6"></i>
+                        <span class="mx-3">User Management</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Navigation -->
+            <header class="bg-white shadow-sm">
+                <div class="flex items-center justify-between p-4">
+                    <div class="flex items-center">
+                        <button class="text-gray-600 focus:outline-none lg:hidden">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <div class="relative mx-4 lg:mx-0">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center">
+                                <i class="fas fa-search text-gray-400"></i>
+                            </span>
+                            <input class="form-input w-64 pl-10 pr-4 py-2 rounded-lg focus:outline-none" type="text" placeholder="Search">
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="relative">
+                            <button class="p-1 text-gray-600 rounded-full hover:bg-gray-100 focus:outline-none">
+                                <i class="fas fa-bell"></i>
+                            </button>
+                            <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-red-500"></span>
+                        </div>
+                        <div class="ml-4">
+                            <form action="{{ path('app_logout') }}" method="post" class="inline">
+                                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                                <button type="submit" class="text-gray-700 hover:text-gray-900 text-sm font-medium">
+                                    Logout
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6">
+                {% block body %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    {% block javascripts %}{% endblock %}
+</body>
+</html>

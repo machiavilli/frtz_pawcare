@@ -1,0 +1,7 @@
+         {% if is_granted('ROLE_ADMIN') %}
+            <p> You are logged in as Admin. Welcome Admin! </p>
+        {% elseif is_granted('ROLE_USER') %}
+                <p> You are logged in as a Regular User. ! LIMITED ACCESS ! </p>
+        {% elseif is_granted('ROLE_STAFF') %}
+                <p> You are logged in as a Staff. Welcome Staff! </p>
+        {% endif %}

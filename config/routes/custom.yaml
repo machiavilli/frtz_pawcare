@@ -1,0 +1,56 @@
+# Custom routes for our application
+
+# Admin Customers
+app_admin_customers:
+    path: /admin/customers
+    controller: App\Controller\Admin\AdminController::customers
+    methods: GET
+    defaults:
+        _format: 'html'
+
+# Admin Users
+app_admin_users:
+    path: /admin/users
+    controller: App\Controller\Admin\UserController::index
+    methods: [GET]
+    defaults:
+        _format: 'html'
+
+app_admin_users_edit:
+    path: /admin/users/{id}/edit
+    controller: App\Controller\Admin\UserController::edit
+    methods: [GET, POST]
+    defaults:
+        _format: 'html'
+
+app_admin_users_delete:
+    path: /admin/users/{id}/delete
+    controller: App\Controller\Admin\UserController::delete
+    methods: [POST]
+    defaults:
+        _format: 'html'
+
+# Home page
+app_home:
+    path: /
+    controller: App\Controller\HomeController::index
+    methods: GET
+
+# Shop routes
+app_shop:
+    path: /shop
+    controller: App\Controller\ShopController::index
+    methods: GET
+
+app_shop_category:
+    path: /shop/{category}
+    controller: App\Controller\ShopController::category
+    methods: GET
+    requirements:
+        category: '[a-z0-9-]+'
+
+# About page
+app_about:
+    path: /about
+    controller: App\Controller\AboutController::index
+    methods: GET
